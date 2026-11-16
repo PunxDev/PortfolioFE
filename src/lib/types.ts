@@ -86,6 +86,8 @@ export type WorkEntry = {
 	/** `YYYY-MM`, or null for a current role. */
 	end_date: string | null;
 	current: boolean;
+	employment_type: 'full_time' | 'part_time';
+	startup: boolean;
 	description_markdown: string;
 	description_html: string;
 	skills: Skill[];
@@ -110,11 +112,25 @@ export type NowListening = {
 	track: Track | null;
 };
 
+/** A track from the listening history; `played_at` is an RFC 3339 UTC timestamp. */
+export type PlayedTrack = Omit<Track, 'progress_ms'> & { played_at: string };
+
+/** Newest first. `available: false` means Spotify isn't set up or couldn't be reached. */
+export type RecentlyPlayed = {
+	available: boolean;
+	tracks: PlayedTrack[];
+};
+
 export type Book = {
 	title: string;
 	authors: string[];
 	cover_url?: string;
 	url?: string;
+	/** Progress fields; either is left out when Hardcover doesn't know it. */
+	pages_read?: number;
+	pages_total?: number;
+	/** `YYYY-MM-DD` a recently read book was finished; left out when there's no date. */
+	finished_on?: string;
 };
 
 /** `available: false` means Hardcover isn't set up or couldn't be reached. */

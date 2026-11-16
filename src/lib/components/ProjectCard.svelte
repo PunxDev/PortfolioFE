@@ -11,7 +11,7 @@
 		src={project.photo_url}
 		alt=""
 		loading="lazy"
-		class="aspect-video w-full border-b-2 border-ridge bg-abyss object-cover pixelated"
+		class="aspect-video w-full border-b-2 border-ridge bg-abyss object-cover"
 	/>
 	<div class="flex flex-1 flex-col gap-3 p-5">
 		<h3 class="text-xl">{project.name}</h3>

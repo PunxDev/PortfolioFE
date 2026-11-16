@@ -1,6 +1,46 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+@font-face {
+	font-family: 'PragmataPro';
+	src:
+		local('PragmataPro'),
+		url('/fonts/PragmataPro-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'PragmataPro';
+	src:
+		local('PragmataPro Italic'),
+		url('/fonts/PragmataPro-Italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'PragmataPro';
+	src:
+		local('PragmataPro Bold'),
+		url('/fonts/PragmataPro-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'PragmataPro';
+	src:
+		local('PragmataPro Bold Italic'),
+		url('/fonts/PragmataPro-BoldItalic.woff2') format('woff2');
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
 @theme {
 	--color-void: #04060c;
 	--color-abyss: #070b18;
@@ -12,9 +52,10 @@
 	--color-dim: #5d6894;
 	--color-signal: #3ef08a;
 	--color-signal-dim: #1c7a49;
+	--color-flare: #ff9e3d;
 
-	--font-pixel: 'Pixelify Sans', ui-monospace, monospace;
-	--font-mono: 'Space Mono', ui-monospace, monospace;
+	--font-sans: 'PragmataPro', ui-monospace, monospace;
+	--font-mono: 'PragmataPro', ui-monospace, monospace;
 }
 
 @layer base {
@@ -38,7 +79,7 @@
 	h2,
 	h3,
 	h4 {
-		@apply font-pixel tracking-wide text-ink;
+		@apply tracking-wide text-ink;
 	}
 
 	::selection {
@@ -56,17 +97,13 @@
 }
 
 @utility pixel-button {
-	@apply inline-flex items-center gap-2 border-2 border-ridge bg-navy px-3 py-1 font-pixel text-sm text-ink transition-colors hover:border-signal hover:text-signal;
+	@apply inline-flex items-center gap-2 border-2 border-ridge bg-navy px-3 py-1 text-sm text-ink transition-colors hover:border-signal hover:text-signal;
 	box-shadow: 3px 3px 0 0 var(--color-void);
 
 	&:active {
 		transform: translate(2px, 2px);
 		box-shadow: 1px 1px 0 0 var(--color-void);
 	}
-}
-
-@utility pixelated {
-	image-rendering: pixelated;
 }
 
 @utility prose-site {
@@ -84,11 +121,6 @@
 	--tw-prose-pre-bg: var(--color-abyss);
 	--tw-prose-th-borders: var(--color-ridge);
 	--tw-prose-td-borders: var(--color-navy);
-
-	& :where(h1, h2, h3, h4) {
-		font-family: var(--font-pixel);
-		font-weight: 500;
-	}
 
 	& :where(code)::before,
 	& :where(code)::after {

@@ -1,14 +1,10 @@
 <script lang="ts">
-	import '@fontsource/pixelify-sans/400.css';
-	import '@fontsource/pixelify-sans/600.css';
-	import '@fontsource/space-mono/400.css';
-	import '@fontsource/space-mono/700.css';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 	import { site } from '#lib/config/site.ts';
 	import { Identity, setIdentity } from '#lib/identity.svelte.ts';
-	import PixelImage from '#lib/components/PixelImage.svelte';
+	import ProfileImage from '#lib/components/ProfileImage.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -20,7 +16,8 @@
 		{ href: '/projects', label: 'projects' },
 		{ href: '/blog', label: 'blog' },
 		{ href: '/skills', label: 'skills' },
-		{ href: '/work', label: 'work' }
+		{ href: '/work', label: 'work' },
+		{ href: '/about', label: 'about' }
 	];
 
 	const isActive = (href: string) =>
@@ -47,14 +44,8 @@
 
 <div class="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 sm:px-6">
 	<header class="flex flex-wrap items-center justify-between gap-4 py-6">
-		<a href="/" class="flex items-center gap-3 font-pixel text-lg">
-			<PixelImage
-				src={identity.current.image}
-				alt=""
-				size={32}
-				pixel={2}
-				class="border-2 border-ridge"
-			/>
+		<a href="/" class="flex items-center gap-3 text-lg">
+			<ProfileImage src={identity.current.image} alt="" size={32} class="border-2 border-ridge" />
 			{identity.current.name}
 		</a>
 		<nav aria-label="Main">

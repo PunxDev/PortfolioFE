@@ -4,6 +4,8 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	const employment = { full_time: 'Full-time', part_time: 'Part-time' } as const;
 </script>
 
 <svelte:head>
@@ -30,8 +32,10 @@
 					{:else}
 						<span class="text-signal">{job.company}</span>
 					{/if}
+					{#if job.startup}<span class="text-flare">[startup]</span>{/if}
 				</h2>
 				<p class="text-xs text-dim">
+					{employment[job.employment_type] ?? job.employment_type} &middot;
 					<time datetime={job.start_date}>{formatMonthRange(job.start_date, job.end_date)}</time>
 					{#if job.location}&middot; {job.location}{/if}
 				</p>

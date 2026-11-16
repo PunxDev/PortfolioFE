@@ -52,11 +52,11 @@
 					alt=""
 					width="64"
 					height="64"
-					class="size-16 border-2 border-ridge pixelated"
+					class="size-16 border-2 border-ridge"
 				/>
 			{/if}
 			<span class="min-w-0">
-				<span class="block truncate font-pixel text-lg transition-colors group-hover:text-signal"
+				<span class="block truncate text-lg transition-colors group-hover:text-signal"
 					>{track.name}</span
 				>
 				<span class="block truncate text-sm text-mute">{track.artists.join(', ')}</span>

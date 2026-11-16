@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
-
 	/**
-	 * Renders an image downsampled onto a canvas so it reads as lightly
-	 * pixelated. When `src` changes it "resolves" from chunky pixels back down to
-	 * `pixel`, which doubles as the identity swap transition.
+	 * Shows the image at full resolution. When `src` changes, a canvas overlay
+	 * "resolves" the new image from chunky pixels down to sharp, then hands off
+	 * to the real <img> again — the identity swap transition.
 	 */
 	let {
 		src,
 		alt,
 		size,
-		pixel = 4,
 		class: className = ''
-	}: { src: string; alt: string; size: number; pixel?: number; class?: string } = $props();
+	}: { src: string; alt: string; size: number; class?: string } = $props();
 
+	// The <img> keeps showing the previous image until the transition finishes.
+	// svelte-ignore state_referenced_locally
+	let shown = $state(src);
+	let animating = $state(false);
 	let canvas = $state<HTMLCanvasElement>();
-	let drawn = $state(false);
 
 	function draw(img: HTMLImageElement, blockSize: number) {
 		if (!canvas) return;
@@ -35,30 +35,40 @@
 	}
 
 	$effect(() => {
+		const target = src;
+		if (target === shown) return;
+
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			shown = target;
+			return;
+		}
+
 		const img = new Image();
 		let frame = 0;
 		let cancelled = false;
-		const animate = untrack(() => drawn) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		img.onload = () => {
 			if (cancelled) return;
-			if (!animate) {
-				draw(img, pixel);
-				drawn = true;
-				return;
-			}
 			const start = performance.now();
 			const duration = 450;
-			const from = Math.max(pixel * 6, size / 8);
+			const from = Math.max(18, size / 8);
 			const step = (now: number) => {
+				if (cancelled) return;
 				const t = Math.min(1, (now - start) / duration);
 				const eased = 1 - (1 - t) ** 3;
-				draw(img, from + (pixel - from) * eased);
-				if (t < 1 && !cancelled) frame = requestAnimationFrame(step);
+				draw(img, from + (1 - from) * eased);
+				if (t < 1) {
+					frame = requestAnimationFrame(step);
+				} else {
+					shown = target;
+					animating = false;
+				}
 			};
+			draw(img, from);
+			animating = true;
 			frame = requestAnimationFrame(step);
 		};
-		img.src = src;
+		img.src = target;
 
 		return () => {
 			cancelled = true;
@@ -72,18 +82,11 @@
 	style:width="{size}px"
 	style:height="{size}px"
 >
-	<img
-		{src}
-		{alt}
-		width={size}
-		height={size}
-		class="size-full object-cover pixelated"
-		class:invisible={drawn}
-	/>
+	<img src={shown} {alt} width={size} height={size} class="size-full object-cover" />
 	<canvas
 		bind:this={canvas}
 		aria-hidden="true"
-		class="absolute inset-0 size-full pixelated"
-		class:invisible={!drawn}
+		class="absolute inset-0 size-full [image-rendering:pixelated]"
+		class:invisible={!animating}
 	></canvas>
 </div>

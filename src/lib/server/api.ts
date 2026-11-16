@@ -6,6 +6,7 @@ import type {
 	Post,
 	PostPage,
 	Project,
+	RecentlyPlayed,
 	SkillCategory,
 	Tag,
 	WorkEntry
@@ -76,7 +77,19 @@ export const getNowListening = () =>
 		unavailable<NowListening>({ available: false, is_playing: false, track: null })
 	);
 
+/** The 10 tracks most recently played, newest first (the back end fixes the count). */
+export const getRecentlyPlayed = () =>
+	getJSON<RecentlyPlayed>('/api/now/recently-played').catch(
+		unavailable<RecentlyPlayed>({ available: false, tracks: [] })
+	);
+
 export const getNowReading = () =>
 	getJSON<NowReading>('/api/now/reading').catch(
+		unavailable<NowReading>({ available: false, books: [] })
+	);
+
+/** The 5 books most recently finished, newest first (the back end fixes the count). */
+export const getRecentlyRead = () =>
+	getJSON<NowReading>('/api/now/recently-read').catch(
 		unavailable<NowReading>({ available: false, books: [] })
 	);

@@ -3,16 +3,16 @@
 
 export const identities = {
 	real: {
-		name: 'Your Name',
+		name: 'Justin Graham',
 		tagline:
 			'Software developer building things for the web, the terminal and the occasional game.',
-		image: '/profile/real.svg',
-		imageAlt: 'Photo of Your Name'
+		image: '/profile/real.jpg',
+		imageAlt: 'Photo of Justin Graham'
 	},
 	persona: {
-		name: 'y0ur_handle',
+		name: 'PUNX',
 		tagline: 'Professional tinkerer. Breaks things on purpose, fixes them by accident.',
-		image: '/profile/persona.svg',
+		image: '/profile/punxdev.jpg',
 		imageAlt: 'Avatar of y0ur_handle'
 	}
 } as const;
@@ -31,7 +31,8 @@ export const site = {
 	description: 'Projects, writing and the things I am currently into.',
 	links: [
 		{ label: 'GitHub', href: 'https://github.com/your-username' },
-		{ label: 'Codeberg', href: 'https://codeberg.org/your-username' }
+		{ label: 'Codeberg', href: 'https://codeberg.org/your-username' },
+		{ label: 'X', href: 'https://x.com/PunxDev' },
 	]
 };
 
