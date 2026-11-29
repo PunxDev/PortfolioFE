@@ -22,7 +22,7 @@
 <div class="mt-8 grid gap-6 md:grid-cols-2">
 	{#each data.projects as project (project.slug)}
 		<div id={project.slug} class="scroll-mt-6">
-			<ProjectCard {project} activeSkill={data.skill} />
+			<ProjectCard {project} activeSkill={data.skill} showStatus />
 		</div>
 	{:else}
 		<p class="text-dim">No projects found.</p>

@@ -51,7 +51,7 @@
 			{#if job.skills.length}
 				<ul class="mt-4 flex flex-wrap gap-2" aria-label="Skills used">
 					{#each job.skills as skill (skill.slug)}
-						<li><Tag>{skill.name}</Tag></li>
+						<li><Tag url={skill.url} label={skill.name}>{skill.name}</Tag></li>
 					{/each}
 				</ul>
 			{/if}

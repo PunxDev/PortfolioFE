@@ -3,7 +3,11 @@
 	import Icon from './Icon.svelte';
 	import Tag from './Tag.svelte';
 
-	let { project, activeSkill }: { project: Project; activeSkill?: string } = $props();
+	let {
+		project,
+		activeSkill,
+		showStatus = false
+	}: { project: Project; activeSkill?: string; showStatus?: boolean } = $props();
 </script>
 
 <article class="flex flex-col overflow-hidden pixel-panel">
@@ -14,7 +18,12 @@
 		class="aspect-video w-full border-b-2 border-ridge bg-abyss object-cover"
 	/>
 	<div class="flex flex-1 flex-col gap-3 p-5">
-		<h3 class="text-xl">{project.name}</h3>
+		<div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+			<h3 class="text-xl">{project.name}</h3>
+			{#if showStatus && project.in_progress}
+				<span class="text-sm text-flare">&gt; in progress</span>
+			{/if}
+		</div>
 
 		{#if project.description}
 			<p class="text-sm text-mute">{project.description}</p>
@@ -24,8 +33,11 @@
 			<ul class="flex flex-wrap gap-2" aria-label="Skills used">
 				{#each project.skills as skill (skill.slug)}
 					<li>
-						<Tag href="/projects?skill={skill.slug}" active={skill.slug === activeSkill}
-							>{skill.name}</Tag
+						<Tag
+							href="/projects?skill={skill.slug}"
+							url={skill.url}
+							label={skill.name}
+							active={skill.slug === activeSkill}>{skill.name}</Tag
 						>
 					</li>
 				{/each}

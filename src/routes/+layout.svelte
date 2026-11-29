@@ -17,7 +17,8 @@
 		{ href: '/blog', label: 'blog' },
 		{ href: '/skills', label: 'skills' },
 		{ href: '/work', label: 'work' },
-		{ href: '/about', label: 'about' }
+		{ href: '/about', label: 'about' },
+		{ href: '/contact', label: 'contact' }
 	];
 
 	const isActive = (href: string) =>
@@ -49,7 +50,7 @@
 			{identity.current.name}
 		</a>
 		<nav aria-label="Main">
-			<ul class="flex gap-1 text-sm">
+			<ul class="flex flex-wrap gap-1 text-sm">
 				{#each nav as item (item.href)}
 					<li>
 						<a

@@ -40,6 +40,8 @@ export type Skill = {
 	slug: string;
 	/** The category's name. */
 	category: string;
+	/** The skill's website, if set. */
+	url?: string;
 };
 
 export type SkillCategory = {
@@ -69,6 +71,7 @@ export type Project = {
 	repo_host?: 'github' | 'codeberg';
 	demo_url?: string;
 	post?: PostRef;
+	in_progress: boolean;
 	sort_order: number;
 	skills: Skill[];
 	created_at: string;

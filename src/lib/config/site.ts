@@ -30,9 +30,26 @@ export const site = {
 	title: 'Portfolio',
 	description: 'Projects, writing and the things I am currently into.',
 	links: [
-		{ label: 'GitHub', href: 'https://github.com/your-username' },
-		{ label: 'Codeberg', href: 'https://codeberg.org/your-username' },
+		{ label: 'GitHub', href: 'https://github.com/PunxDev' },
+		{ label: 'Codeberg', href: 'https://codeberg.org/PUNX' },
 		{ label: 'X', href: 'https://x.com/PunxDev' },
+		// TODO: replace with your LinkedIn profile.
+		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/JustinGrahamDev' }
+	]
+};
+
+// TODO: replace these placeholders with your own contact details.
+/** Shown on /contact. Leave a field empty ('' or []) to hide its section. */
+export const contact: {
+	phone: string;
+	email: string;
+	socials: { network: string; username: string; url: string }[];
+} = {
+	phone: '+1 (555) 555-0123',
+	email: 'justin@punx.site',
+	socials: [
+		{ network: 'X', username: 'PunxDev', url: 'https://x.com/PunxDev' },
+		{ network: 'LinkedIn', username: 'JustinGrahamDev', url: 'https://www.linkedin.com/in/JustinGrahamDev' }
 	]
 };
 

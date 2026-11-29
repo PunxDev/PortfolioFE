@@ -20,15 +20,18 @@ export const load: PageServerLoad = async () => {
 	const workSkills = new Set(work.flatMap((w) => w.skills.map((s) => s.slug)));
 
 	return {
-		categories: categories.map((category) => ({
-			slug: category.slug,
-			name: category.name,
-			skills: category.skills.map((skill) => ({
-				slug: skill.slug,
-				name: skill.name,
-				projectCount: projectCounts.get(skill.slug) ?? 0,
-				usedAtWork: workSkills.has(skill.slug)
+		categories: categories
+			.filter((category) => category.skills.length > 0)
+			.map((category) => ({
+				slug: category.slug,
+				name: category.name,
+				skills: category.skills.map((skill) => ({
+					slug: skill.slug,
+					name: skill.name,
+					url: skill.url,
+					projectCount: projectCounts.get(skill.slug) ?? 0,
+					usedAtWork: workSkills.has(skill.slug)
+				}))
 			}))
-		}))
 	};
 };
