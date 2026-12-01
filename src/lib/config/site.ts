@@ -45,7 +45,7 @@ export const contact: {
 	email: string;
 	socials: { network: string; username: string; url: string }[];
 } = {
-	phone: '+1 (555) 555-0123',
+	phone: '+1 (919) 628-4417',
 	email: 'justin@punx.site',
 	socials: [
 		{ network: 'X', username: 'PunxDev', url: 'https://x.com/PunxDev' },
