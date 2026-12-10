@@ -1,6 +1,6 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/termicon.png';
 	import { page } from '$app/state';
 	import { site } from '#lib/config/site.ts';
 	import { Identity, setIdentity } from '#lib/identity.svelte.ts';

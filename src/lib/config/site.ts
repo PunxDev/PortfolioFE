@@ -13,7 +13,7 @@ export const identities = {
 		name: 'PUNX',
 		tagline: 'Professional tinkerer. Breaks things on purpose, fixes them by accident.',
 		image: '/profile/punxdev.jpg',
-		imageAlt: 'Avatar of y0ur_handle'
+		imageAlt: 'Avatar of PunxDev'
 	}
 } as const;
 

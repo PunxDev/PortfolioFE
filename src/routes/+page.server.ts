@@ -1,10 +1,15 @@
-import { listPosts, listProjects } from '#lib/server/api.ts';
+import { listPosts, listProjects, listWork } from '#lib/server/api.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	const [projects, posts] = await Promise.all([listProjects(), listPosts({ perPage: 3 })]);
+	const [work, posts, projects] = await Promise.all([
+		listWork(),
+		listPosts({ perPage: 3 }),
+		listProjects()
+	]);
 	return {
-		projects: projects.filter((p) => p.in_progress).slice(0, 4),
-		posts: posts.items
+		work: work.filter((w) => w.current),
+		posts: posts.items,
+		projects: projects.filter((p) => p.in_progress).slice(0, 4)
 	};
 };

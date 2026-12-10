@@ -23,7 +23,7 @@
 		</span>
 		<span class="max-w-md text-mute">{identity.current.tagline}</span>
 		<span class="text-xs text-dim transition-colors group-hover:text-signal">
-			[ click to switch to {identity.key === 'real' ? 'persona' : 'real me'} ]
+			[ a.k.a. ]
 		</span>
 	</span>
 </button>

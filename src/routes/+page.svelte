@@ -2,6 +2,7 @@
 	import PostCard from '#lib/components/PostCard.svelte';
 	import ProfileCard from '#lib/components/ProfileCard.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
+	import WorkCard from '#lib/components/WorkCard.svelte';
 	import { getIdentity } from '#lib/identity.svelte.ts';
 	import type { PageProps } from './$types';
 
@@ -20,17 +21,19 @@
 
 <section>
 	<div class="flex items-baseline justify-between">
-		<h2 class="text-2xl"><span class="text-signal">#</span> In progress</h2>
-		<a href="/projects" class="text-sm text-mute hover:text-signal">all projects &rarr;</a>
+		<h2 class="text-2xl"><span class="text-signal">#</span> Currently at</h2>
+		<a href="/work" class="text-sm text-mute hover:text-signal">all work &rarr;</a>
 	</div>
-	{#if data.projects.length}
-		<div class="mt-6 grid gap-6 md:grid-cols-2">
-			{#each data.projects as project (project.slug)}
-				<ProjectCard {project} />
+	{#if data.work.length}
+		<div class="mt-6 flex flex-col gap-6">
+			{#each data.work as job (job.id)}
+				<article class="pixel-panel border-signal-dim p-5">
+					<WorkCard {job} heading="h3" />
+				</article>
 			{/each}
 		</div>
 	{:else}
-		<p class="mt-6 text-dim">Nothing on the bench right now.</p>
+		<p class="mt-6 text-dim">Between roles right now.</p>
 	{/if}
 </section>
 
@@ -47,5 +50,21 @@
 		</div>
 	{:else}
 		<p class="mt-6 text-dim">No posts yet.</p>
+	{/if}
+</section>
+
+<section class="mt-16">
+	<div class="flex items-baseline justify-between">
+		<h2 class="text-2xl"><span class="text-signal">#</span> In progress</h2>
+		<a href="/projects" class="text-sm text-mute hover:text-signal">all projects &rarr;</a>
+	</div>
+	{#if data.projects.length}
+		<div class="mt-6 grid gap-6 md:grid-cols-2">
+			{#each data.projects as project (project.slug)}
+				<ProjectCard {project} />
+			{/each}
+		</div>
+	{:else}
+		<p class="mt-6 text-dim">Nothing on the bench right now.</p>
 	{/if}
 </section>
